@@ -1,5 +1,5 @@
 /* The test writes known values into the registers, reads them back through 
-both read ports, and compresses the responses into a signature. Each read 
+both read ports, and compacts the responses into a signature. Each read 
 updates the signature as signature = rotate_left(signature, 1) XOR register. 
 The test runs in two passes, the first with the chosen values and the second 
 with their bitwise complements, so that every bit of the tested registers 

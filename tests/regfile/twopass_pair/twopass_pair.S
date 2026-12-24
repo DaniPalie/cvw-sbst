@@ -1,5 +1,5 @@
 /* The test writes known values into the registers, reads them back through
-both read ports, and compresses the responses into a signature. Registers are
+both read ports, and compacts the responses into a signature. Registers are
 read in pairs by SIG_PAIR, one on each port:
 signature = rotate_left(signature, 1) XOR (ra1 + rb1).
 The pairs form a chain, so that every register is read once on each port.
