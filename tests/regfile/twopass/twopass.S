@@ -24,6 +24,18 @@ holds both 0 and 1. */
     .endr
 .endm
 
+/* Folds reg into the signature held in sig, reading it on both ports. */
+.macro SIG_BOTH reg, sig, t1, t2
+    slli \t1, \sig, 1
+    srli \t2, \sig, 31
+    or   \sig, \t1, \t2
+    xor  \sig, \reg, \sig       /* reg is rs1: port 1 */
+    slli \t1, \sig, 1
+    srli \t2, \sig, 31
+    or   \sig, \t1, \t2
+    xor  \sig, \sig, \reg       /* reg is rs2: port 2 */
+.endm
+
 SBST_BEGIN
     
     addi sp, sp, -64            /* 15 registers = 60 bytes, sp stays 16-byte aligned */
@@ -115,6 +127,32 @@ SBST_BEGIN
     li   s11, ~0x5a5                 
 
     READ_ALL
+
+    mv   s2, sp     /* Stack pointer */
+    mv   s3, a0     /* Signature */
+
+    li   sp, ~0x5a5                 /* x2 = 00010: odd parity */ 
+    li   a0, 0x5a5                  /* x10 = 01010: even parity */
+    li   t5, 0x5a5                  /* x30 = 11110: even parity */
+    li   t6, ~0x5a5                 /* x31 = 11111: odd parity */
+
+    SIG_BOTH sp, s3, s0, s1         /* s0, s1 temporary registers*/
+    SIG_BOTH a0, s3, s0, s1
+    SIG_BOTH t5, s3, s0, s1
+    SIG_BOTH t6, s3, s0, s1
+
+    li   sp, 0x5a5                
+    li   a0, ~0x5a5                
+    li   t5, ~0x5a5                
+    li   t6, 0x5a5                 
+
+    SIG_BOTH sp, s3, s0, s1
+    SIG_BOTH a0, s3, s0, s1
+    SIG_BOTH t5, s3, s0, s1
+    SIG_BOTH t6, s3, s0, s1
+
+    mv   sp, s2     /* Stack pointer restored */
+    mv   a0, s3     /* Signature restored*/
 
     lw   ra, 0(sp)
     lw   gp, 4(sp)
