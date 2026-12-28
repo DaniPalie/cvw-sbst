@@ -43,6 +43,7 @@
 | 5 | write decoder, one clock gate | the test does not create the condition they need |
 
 >Only the last 24 could be detected by software. They are worth about 0.15 points of the coverage, so we did not spend cycles on them.
+>992 of the PD faults are bit latches that never open. The bit is never written and stays X in simulation, and Z01X counts these faults as half. On a real chip the bit would have a fixed value, and one of the two passes should read it wrong. This is our reasoning, not a measurement.
 
 
 >Three faults were followed by hand, forcing the net in the gate-level simulation:
