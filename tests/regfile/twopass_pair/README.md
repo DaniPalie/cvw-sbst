@@ -30,6 +30,8 @@
 
 > The signatures of `c` and `cnt` were recorded with `make golden` and `MARCH=rv32ic_zicsr` / `MARCH=rv32i_zicsr`, because our assembler does not know `zcb` and `zicntr`. The test does not use them.
 
+>The test recovers 76 % of what the random baseline leaves: (95.18 - 79.60) / (100 - 79.60). The baseline uses 6034 cycles, ours 1287.
+
 ## What remains, and why
 
 > 201 prime faults are not detected (ND) and 1087 are possibly detected (PD).The ND faults were grouped by looking at the netlist, so the first two counts are approximate.
