@@ -13,7 +13,7 @@
 
 >Registers are read in pairs, one on each port. The pairs form a chain (t0-t1, t1-t2, ..., s11-t0), so each register is read once per port. `twopass` reads one register at a time and needs more instructions for the same reads.
 
->After each pair the signature is computed as `signature = rotate_left(signature, 1) XOR (ra1 + rb1)`. The rotation keeps two errors on the same bit in consecutive reads from cancelling. It works because `0x5a5` changes when rotated. It was added the two registers instead of XORing them because with these values the XOR of a pair is always all zeros or all ones, and the final signature would be 0, that it is not a robust signature value. The signature is compared with the expected one only at the end.
+>After each pair the signature is computed as `signature = rotate_left(signature, 1) XOR (ra1 + rb1)`. The rotation keeps two errors on the same bit in consecutive reads from cancelling. It works because `0x5a5` changes when rotated. The two registers are added instead of XORed because with these values the XOR of a pair is always all zeros or all ones, and the final signature would be 0, which is also its initial value. The signature is compared with the expected one only at the end.
 
 > The temporary and argument registers are free to use. The callee-saved ones, `ra`,`gp` and `tp` are saved on the stack and restored. `sp`, `a0`, `t5` and `t6` are needed by the test itself, so they are tested last, with `sp` and the signature moved to registers already tested.
 
@@ -64,4 +64,4 @@ Claude Code was used as a tutor and reviewer.
   numbers here come only from Z01X.
 - **Scripts and text:** it wrote the scripts that run the flow on our machine (not part of this repository) and corrected this README.
 
->The group ran every simulation and fault simulation ourselves, checked the signatures, and predicted the result of the three faults above before injecting them.
+>We ran every simulation and fault simulation ourselves, checked the signatures, and predicted the result of the three faults above before injecting them.
